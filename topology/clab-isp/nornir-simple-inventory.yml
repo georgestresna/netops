@@ -1,0 +1,41 @@
+---
+core1:
+    username: admin
+    password: admin
+    platform: frr
+    hostname: 172.20.20.7
+edge1:
+    username: admin
+    password: admin
+    platform: frr
+    hostname: 172.20.20.8
+edge2:
+    username: admin
+    password: admin
+    platform: frr
+    hostname: 172.20.20.9
+inet:
+    username: admin
+    password: admin
+    platform: frr
+    hostname: 172.20.20.2
+client-a:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.4
+client-b:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.5
+client-c:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.6
+user1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.3

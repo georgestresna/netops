@@ -1,0 +1,438 @@
+{
+  "name": "isp",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-f2342cc0f681",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true,
+        "ipam": {
+          "provider": "containerlab"
+        }
+      }
+    }
+  },
+  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMM7m8Yt0jNzXV6uzf10+75/ShMK/koFdyLvlyrik5t2"],
+  "nodes": {
+    "client-a": {
+      "index": "0",
+      "shortname": "client-a",
+      "longname": "clab-isp-client-a",
+      "fqdn": "client-a.isp.io",
+      "group": "",
+      "labdir": "/home/ubuntu/netops/topology/clab-isp/client-a",
+      "kind": "linux",
+      "image": "nginx:1.27-alpine",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-f2342cc0f681",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ubuntu/netops/topology/clab-isp/client-a",
+        "clab-node-longname": "clab-isp-client-a",
+        "clab-node-name": "client-a",
+        "clab-node-type": "",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/netops/topology/isp.clab.yml",
+        "containerlab": "isp"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "client-b": {
+      "index": "1",
+      "shortname": "client-b",
+      "longname": "clab-isp-client-b",
+      "fqdn": "client-b.isp.io",
+      "group": "",
+      "labdir": "/home/ubuntu/netops/topology/clab-isp/client-b",
+      "kind": "linux",
+      "image": "nginx:1.27-alpine",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.5",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::5",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-f2342cc0f681",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ubuntu/netops/topology/clab-isp/client-b",
+        "clab-node-longname": "clab-isp-client-b",
+        "clab-node-name": "client-b",
+        "clab-node-type": "",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/netops/topology/isp.clab.yml",
+        "containerlab": "isp"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "client-c": {
+      "index": "2",
+      "shortname": "client-c",
+      "longname": "clab-isp-client-c",
+      "fqdn": "client-c.isp.io",
+      "group": "",
+      "labdir": "/home/ubuntu/netops/topology/clab-isp/client-c",
+      "kind": "linux",
+      "image": "nicolaka/netshoot:v0.13",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.6",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::6",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-f2342cc0f681",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ubuntu/netops/topology/clab-isp/client-c",
+        "clab-node-longname": "clab-isp-client-c",
+        "clab-node-name": "client-c",
+        "clab-node-type": "",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/netops/topology/isp.clab.yml",
+        "containerlab": "isp"
+      },
+      "port-bindings": [
+      ]
+    },
+    "core1": {
+      "index": "3",
+      "shortname": "core1",
+      "longname": "clab-isp-core1",
+      "fqdn": "core1.isp.io",
+      "group": "",
+      "labdir": "/home/ubuntu/netops/topology/clab-isp/core1",
+      "kind": "frr",
+      "image": "quay.io/frrouting/frr:containerlab-10.7.1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-f2342cc0f681",
+        "clab-node-group": "",
+        "clab-node-kind": "frr",
+        "clab-node-lab-dir": "/home/ubuntu/netops/topology/clab-isp/core1",
+        "clab-node-longname": "clab-isp-core1",
+        "clab-node-name": "core1",
+        "clab-node-type": "",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/netops/topology/isp.clab.yml",
+        "containerlab": "isp"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "edge1": {
+      "index": "4",
+      "shortname": "edge1",
+      "longname": "clab-isp-edge1",
+      "fqdn": "edge1.isp.io",
+      "group": "",
+      "labdir": "/home/ubuntu/netops/topology/clab-isp/edge1",
+      "kind": "frr",
+      "image": "quay.io/frrouting/frr:containerlab-10.7.1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.8",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::8",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-f2342cc0f681",
+        "clab-node-group": "",
+        "clab-node-kind": "frr",
+        "clab-node-lab-dir": "/home/ubuntu/netops/topology/clab-isp/edge1",
+        "clab-node-longname": "clab-isp-edge1",
+        "clab-node-name": "edge1",
+        "clab-node-type": "",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/netops/topology/isp.clab.yml",
+        "containerlab": "isp"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "edge2": {
+      "index": "5",
+      "shortname": "edge2",
+      "longname": "clab-isp-edge2",
+      "fqdn": "edge2.isp.io",
+      "group": "",
+      "labdir": "/home/ubuntu/netops/topology/clab-isp/edge2",
+      "kind": "frr",
+      "image": "quay.io/frrouting/frr:containerlab-10.7.1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.9",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::9",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-f2342cc0f681",
+        "clab-node-group": "",
+        "clab-node-kind": "frr",
+        "clab-node-lab-dir": "/home/ubuntu/netops/topology/clab-isp/edge2",
+        "clab-node-longname": "clab-isp-edge2",
+        "clab-node-name": "edge2",
+        "clab-node-type": "",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/netops/topology/isp.clab.yml",
+        "containerlab": "isp"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "inet": {
+      "index": "6",
+      "shortname": "inet",
+      "longname": "clab-isp-inet",
+      "fqdn": "inet.isp.io",
+      "group": "",
+      "labdir": "/home/ubuntu/netops/topology/clab-isp/inet",
+      "kind": "frr",
+      "image": "quay.io/frrouting/frr:containerlab-10.7.1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.2",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::2",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-f2342cc0f681",
+        "clab-node-group": "",
+        "clab-node-kind": "frr",
+        "clab-node-lab-dir": "/home/ubuntu/netops/topology/clab-isp/inet",
+        "clab-node-longname": "clab-isp-inet",
+        "clab-node-name": "inet",
+        "clab-node-type": "",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/netops/topology/isp.clab.yml",
+        "containerlab": "isp"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "user1": {
+      "index": "7",
+      "shortname": "user1",
+      "longname": "clab-isp-user1",
+      "fqdn": "user1.isp.io",
+      "group": "",
+      "labdir": "/home/ubuntu/netops/topology/clab-isp/user1",
+      "kind": "linux",
+      "image": "nicolaka/netshoot:v0.13",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-f2342cc0f681",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ubuntu/netops/topology/clab-isp/user1",
+        "clab-node-longname": "clab-isp-user1",
+        "clab-node-name": "user1",
+        "clab-node-type": "",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/netops/topology/isp.clab.yml",
+        "containerlab": "isp"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "inet",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:c3:7f:74",
+          "peer": "z"
+        },
+        "z": {
+          "node": "edge1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:e9:59:8a",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "inet",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:0e:ca:c6",
+          "peer": "z"
+        },
+        "z": {
+          "node": "edge2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:84:b0:c2",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "edge1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:d8:c7:0b",
+          "peer": "z"
+        },
+        "z": {
+          "node": "core1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:01:82:c8",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "edge2",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:3b:bd:5f",
+          "peer": "z"
+        },
+        "z": {
+          "node": "core1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:99:16:f7",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:ed:a8:56",
+          "peer": "z"
+        },
+        "z": {
+          "node": "client-a",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:75:85:bb",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core1",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:42:dc:49",
+          "peer": "z"
+        },
+        "z": {
+          "node": "client-b",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:b6:a9:b3",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core1",
+          "interface": "eth5",
+          "mac": "aa:c1:ab:67:41:bd",
+          "peer": "z"
+        },
+        "z": {
+          "node": "client-c",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:4e:19:d0",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "inet",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:8e:36:59",
+          "peer": "z"
+        },
+        "z": {
+          "node": "user1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:aa:48:10",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}

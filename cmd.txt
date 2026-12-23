@@ -1,0 +1,3 @@
+containerlab deploy -t isp.clab.yml --reconfigure
+
+docker exec clab-isp-inet vtysh -c "sh run"

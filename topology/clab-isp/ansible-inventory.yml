@@ -1,0 +1,31 @@
+all:
+  vars:
+    # The generated inventory is assumed to be used from the clab host.
+    # Hence no http proxy should be used. Therefore we make sure the http
+    # module does not attempt using any global http proxy.
+    ansible_httpapi_use_proxy: false
+  children:
+    frr:
+      vars:
+        # ansible_connection: set ansible_connection variable if required
+        ansible_user: admin
+        ansible_password: admin
+      hosts:
+        clab-isp-core1:
+          ansible_host: 172.20.20.7
+        clab-isp-edge1:
+          ansible_host: 172.20.20.8
+        clab-isp-edge2:
+          ansible_host: 172.20.20.9
+        clab-isp-inet:
+          ansible_host: 172.20.20.2
+    linux:
+      hosts:
+        clab-isp-client-a:
+          ansible_host: 172.20.20.4
+        clab-isp-client-b:
+          ansible_host: 172.20.20.5
+        clab-isp-client-c:
+          ansible_host: 172.20.20.6
+        clab-isp-user1:
+          ansible_host: 172.20.20.3
