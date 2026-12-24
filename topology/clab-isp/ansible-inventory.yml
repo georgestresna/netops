@@ -12,20 +12,24 @@ all:
         ansible_password: admin
       hosts:
         clab-isp-core1:
-          ansible_host: 172.20.20.7
+          ansible_host: 172.20.20.5
         clab-isp-edge1:
-          ansible_host: 172.20.20.8
+          ansible_host: 172.20.20.7
         clab-isp-edge2:
-          ansible_host: 172.20.20.9
+          ansible_host: 172.20.20.8
         clab-isp-inet:
-          ansible_host: 172.20.20.2
+          ansible_host: 172.20.20.9
     linux:
       hosts:
         clab-isp-client-a:
-          ansible_host: 172.20.20.4
+          ansible_host: 172.20.20.2
         clab-isp-client-b:
-          ansible_host: 172.20.20.5
+          ansible_host: 172.20.20.3
         clab-isp-client-c:
+          ansible_host: 172.20.20.4
+        clab-isp-decoy-a:
           ansible_host: 172.20.20.6
         clab-isp-user1:
-          ansible_host: 172.20.20.3
+          ansible_host: 172.20.20.10
+        clab-isp-user2:
+          ansible_host: 172.20.20.11
