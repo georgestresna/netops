@@ -23,12 +23,21 @@ topology:
       startup-config: ../configs/core1/frr.conf
     client-a:
       kind: linux
-      image: nginx:1.27-alpine
+      image: portal:0.1
       exec:
         - ip addr add 203.0.113.10/29 dev eth1
         - ip route del default
         - ip route add default via 203.0.113.9
-        - sh -c "echo REAL-A > /usr/share/nginx/html/index.html"
+    decoy-a:
+      kind: linux
+      image: portal:0.1
+      env:
+        COPIE: "da"
+      exec:
+        - ip addr add 10.99.0.2/30 dev eth1
+        - ip addr add 203.0.113.10/32 dev eth1
+        - ip route del default
+        - ip route add default via 10.99.0.1
     client-b:
       kind: linux
       image: nginx:1.27-alpine
@@ -43,15 +52,6 @@ topology:
         - ip addr add 203.0.113.26/29 dev eth1
         - ip route del default
         - ip route add default via 203.0.113.25
-    decoy-a:
-      kind: linux
-      image: nginx:1.27-alpine
-      exec:
-        - ip addr add 10.99.0.2/30 dev eth1
-        - ip addr add 203.0.113.10/32 dev eth1
-        - ip route del default
-        - ip route add default via 10.99.0.1
-        - sh -c "echo DECOY > /usr/share/nginx/html/index.html"
     user1:
       kind: linux
       image: nicolaka/netshoot:v0.13
