@@ -3,16 +3,13 @@ name: isp
 topology:
   kinds:
     frr:
-      image: quay.io/frrouting/frr:containerlab-10.7.1
+      image: frr-nft:10.7.1
       daemons:
         - bgpd
         - ospfd
         - pbrd
     linux:
       network-mode: none
-      privileged: false
-      cap-add:
-        - NET_ADMIN
   nodes:
     inet:
       kind: frr
@@ -20,6 +17,10 @@ topology:
     edge1:
       kind: frr
       startup-config: ../configs/edge1/frr.conf
+      binds:
+        - ../configs/edge1/filter.nft:/etc/filter.nft:ro
+      exec:
+        - nft -f /etc/filter.nft
     edge2:
       kind: frr
       startup-config: ../configs/edge2/frr.conf
