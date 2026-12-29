@@ -66,6 +66,8 @@ topology:
       exec:
         - ip addr add 198.51.100.18/28 dev eth1
         - ip route add default via 198.51.100.17
+    br-atac:
+      kind: bridge
   links:
     - endpoints: ["inet:eth1", "edge1:eth1"]
     - endpoints: ["inet:eth2", "edge2:eth1"]
@@ -77,3 +79,4 @@ topology:
     - endpoints: ["inet:eth3", "user1:eth1"]
     - endpoints: ["inet:eth4", "user2:eth1"]
     - endpoints: ["edge1:eth3", "decoy-a:eth1"]
+    - endpoints: ["inet:eth5", "br-atac:inet-atac"]
